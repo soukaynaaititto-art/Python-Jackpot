@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#090611" />
+    <title>Lucky Six — Lottery</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true"><span>✦</span></div>
+          <div>
+            <p class="eyebrow">Lucky Six</p>
+            <h1>Lottery <span>Draw</span></h1>
+          </div>
+        </div>
+        <div class="top-actions">
+          <div class="draw-status"><i></i> Next draw <strong id="drawStatus">Tonight 8:00 PM</strong></div>
+          <button class="icon-button" id="soundToggle" aria-label="Toggle sound">♪</button>
+        </div>
+      </header>
+
+      <section class="game-layout">
+        <aside class="number-panel">
+          <div class="panel-heading">
+            <div>
+              <p class="step-label">STEP 01</p>
+              <h2>Pick your numbers</h2>
+            </div>
+            <div class="selection-count"><strong id="selectionCount">0</strong><span>/ 6</span></div>
+          </div>
+
+          <div class="progress-track"><div id="progressBar"></div></div>
+          <div class="number-grid" id="numberGrid" aria-label="Choose 6 lottery numbers"></div>
+
+          <div class="selection-area">
+            <div class="selection-label">
+              <span>Your selection</span>
+              <button id="clearBtn" type="button">Clear all</button>
+            </div>
+            <div class="selected-slots" id="selectedSlots" aria-live="polite"></div>
+          </div>
+
+          <div class="button-row">
+            <button class="secondary-button" id="quickPickBtn" type="button"><span>✦</span> Quick Pick</button>
+            <button class="primary-button" id="drawBtn" type="button" disabled><span>Draw numbers</span><b>→</b></button>
+          </div>
+        </aside>
+
+        <section class="result-panel" id="resultPanel">
+          <div class="result-orb" aria-hidden="true"><div class="orb-ring ring-one"></div><div class="orb-ring ring-two"></div><div class="orb-core">✦</div></div>
+
+          <div class="waiting-state" id="waitingState">
+            <p class="step-label">JACKPOT DRAWS</p>
+            <h2 id="resultTitle">Ready for your<br /><em>lucky draw?</em></h2>
+            <p class="result-copy" id="resultCopy">Choose six numbers and start the draw to reveal tonight's winning combination.</p>
+          </div>
+
+          <div class="draw-result hidden" id="drawResult">
+            <p class="step-label">TONIGHT'S DRAW</p>
+            <h2 id="matchTitle">The results are in</h2>
+            <div class="winning-numbers" id="winningNumbers"></div>
+            <div class="match-summary">
+              <span id="matchCount">0 matches</span>
+              <strong id="matchMessage">No luck this time</strong>
+            </div>
+          </div>
+        </section>
+      </section>
+    </main>
+    <div class="toast" id="toast" role="status"></div>
+    <script src="script.js"></script>
+  </body>
+</html>
